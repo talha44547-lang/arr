@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>AR Art</title>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<style>
+body { margin:0; overflow:hidden; }
+</style>
+</head>
+
+<body>
+<a-scene
+  mindar-image="imageTargetSrc: targets/targets.mind;"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: true">
+
+  <a-assets>
+    <img id="art" src="target.jpg">
+  </a-assets>
+
+  <a-camera look-controls="enabled: false"></a-camera>
+
+  <a-entity mindar-image-target="targetIndex: 0">
+    <a-plane
+      src="#art"
+      height="1"
+      width="1.4"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+    </a-plane>
+  </a-entity>
+</a-scene>
+
+<script>
+let paused = false;
+document.body.addEventListener("click", () => {
+  const plane = document.querySelector("a-plane");
+  if (!paused) {
+    plane.removeAttribute("animation");
+  } else {
+    plane.setAttribute("animation",
+      "property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear");
+  }
+  paused = !paused;
+});
+</script>
+</body>
+</html>
